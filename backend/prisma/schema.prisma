@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WasteCategory {
+  organic
+  paper_cardboard
+  plastic
+  glass
+  metal
+  electronic
+  hazardous
+  other
+  unidentified
+}
+
+enum AnalysisStatus {
+  completed
+  low_confidence
+  unidentified
+  demo_mode
+}
+
+enum CertaintyLevel {
+  high
+  medium
+  low
+  unidentified
+}
+
+model User {
+  id              String           @id @default(uuid()) @db.Uuid
+  email           String?          @unique
+  passwordHash    String?
+  displayName     String?
+  isGuest         Boolean          @default(true)
+  preferredLocale String           @default("es") @db.VarChar(8)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  classifications Classification[]
+
+  @@map("users")
+}
+
+model Classification {
+  id                      String         @id @default(uuid()) @db.Uuid
+  userId                  String         @db.Uuid
+  user                    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  imageUrl                String
+  imageSha256             String         @db.VarChar(64)
+  imageMimeType           String         @db.VarChar(32)
+  imageSizeBytes          Int
+  identifiedObject        String
+  material                String
+  category                WasteCategory
+  analysisStatus          AnalysisStatus
+  certaintyLevel          CertaintyLevel
+  confidence              Float?
+  recyclable              Boolean?
+  requiresSpecialHandling Boolean        @default(false)
+  disposalInstructions    Json
+  reuseSuggestions        Json
+  warnings                Json
+  environmentalContext    String?        @db.Text
+  providerName            String         @db.VarChar(48)
+  modelName               String         @db.VarChar(120)
+  latencyMs               Int            @default(0)
+  isDemo                  Boolean        @default(false)
+  rawResponseMeta         Json?
+  createdAt               DateTime       @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([isDemo, analysisStatus, category])
+  @@index([isDemo, createdAt(sort: Desc)])
+  @@map("classifications")
+}

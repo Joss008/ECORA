@@ -1,0 +1,85 @@
+import type { TranslationDictionary } from './es';
+
+export const en: TranslationDictionary = {
+  nav: {
+    home: 'Home',
+    classifier: 'Classifier',
+    history: 'History',
+    dashboard: 'Dashboard',
+    guide: 'Guide',
+    engineLive: 'Live AI',
+    engineDemo: 'Demo Mode',
+    guestAccount: 'Guest',
+    saveSession: 'Save account',
+    signOut: 'Sign out',
+  },
+  categories: {
+    organic: 'Organic',
+    paper_cardboard: 'Paper & Cardboard',
+    plastic: 'Plastic',
+    glass: 'Glass',
+    metal: 'Metal',
+    electronic: 'E-Waste',
+    hazardous: 'Hazardous',
+    other: 'Other',
+    unidentified: 'Unidentified',
+  },
+  certainty: {
+    high: 'High certainty',
+    medium: 'Moderate certainty',
+    low: 'Low certainty',
+    unidentified: 'Unconfirmed',
+  },
+  status: {
+    completed: 'Confirmed',
+    low_confidence: 'Verify',
+    unidentified: 'Inconclusive',
+    demo_mode: 'Demo',
+  },
+  landing: {
+    title: 'Classify your waste with AI in seconds.',
+    subtitle:
+      'Upload a photo to identify the material, its proper bin, and special handling alerts.',
+    primaryCta: 'Classify item',
+    secondaryCta: 'Material guide',
+    workflowTitle: 'How it works',
+    workflowSubtitle: 'Three direct steps to prevent sorting mistakes.',
+    benefitsTitle: 'Why accurate sorting matters',
+    liveStatsTitle: 'Recorded activity',
+    liveStatsEmpty:
+      'No real analyses recorded yet. Metrics will appear here after your first scan.',
+  },
+  classifier: {
+    title: 'Waste classifier',
+    subtitle: 'Upload a clear photo of a single item.',
+    dropTitle: 'Drag an image here or browse a file',
+    dropHint: 'JPEG, PNG, or WebP · max 5 MB',
+    selectButton: 'Upload image',
+    cameraButton: 'Camera',
+    changeImage: 'Replace',
+    analyzeButton: 'Analyze item',
+    analyzingButton: 'Analyzing...',
+    demoNoticeTitle: 'Demo mode active',
+    demoNoticeBody:
+      'No vision API key configured. Pick a sample scenario or set OPENROUTER_API_KEY in backend/.env.',
+    demoScenarioLabel: 'Demo scenario:',
+  },
+  history: {
+    title: 'History',
+    subtitle: 'Waste items analyzed in your session.',
+    allCategories: 'All',
+    emptyTitle: 'No classifications yet',
+    emptyBody: 'Analyze your first photo to inspect its details here.',
+  },
+  dashboard: {
+    title: 'Metrics dashboard',
+    subtitle: 'Indicators computed directly from PostgreSQL.',
+    scopeGlobal: 'Global',
+    scopePersonal: 'My session',
+    includeDemoLabel: 'Include demo',
+  },
+  guide: {
+    title: 'Sorting guide',
+    subtitle: 'Key rules per material and common mistakes to avoid.',
+  },
+};

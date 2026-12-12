@@ -1,0 +1,85 @@
+export const es = {
+  nav: {
+    home: 'Inicio',
+    classifier: 'Clasificador',
+    history: 'Historial',
+    dashboard: 'Dashboard',
+    guide: 'Guía',
+    engineLive: 'IA Activa',
+    engineDemo: 'Modo Demo',
+    guestAccount: 'Visitante',
+    saveSession: 'Guardar cuenta',
+    signOut: 'Cerrar sesión',
+  },
+  categories: {
+    organic: 'Orgánico',
+    paper_cardboard: 'Papel y cartón',
+    plastic: 'Plástico',
+    glass: 'Vidrio',
+    metal: 'Metal',
+    electronic: 'Electrónico (RAEE)',
+    hazardous: 'Peligroso',
+    other: 'Otros',
+    unidentified: 'No identificado',
+  },
+  certainty: {
+    high: 'Certeza alta',
+    medium: 'Certeza media',
+    low: 'Baja certeza',
+    unidentified: 'Sin confirmar',
+  },
+  status: {
+    completed: 'Confirmado',
+    low_confidence: 'Por verificar',
+    unidentified: 'No concluyente',
+    demo_mode: 'Demo',
+  },
+  landing: {
+    title: 'Clasifica tus residuos con IA en segundos.',
+    subtitle:
+      'Sube una foto para identificar el material, su contenedor correcto y alertas de manejo especial.',
+    primaryCta: 'Clasificar residuo',
+    secondaryCta: 'Guía de materiales',
+    workflowTitle: 'Cómo funciona',
+    workflowSubtitle: 'Tres pasos directos para evitar errores de reciclaje.',
+    benefitsTitle: 'Por qué importa separar bien',
+    liveStatsTitle: 'Actividad real registrada',
+    liveStatsEmpty:
+      'Aún no hay análisis reales registrados. Las métricas aparecerán aquí tras tu primera clasificación.',
+  },
+  classifier: {
+    title: 'Clasificador de residuos',
+    subtitle: 'Sube una fotografía nítida de un solo objeto.',
+    dropTitle: 'Arrastra una imagen o selecciona un archivo',
+    dropHint: 'JPEG, PNG o WebP · máx. 5 MB',
+    selectButton: 'Subir imagen',
+    cameraButton: 'Cámara',
+    changeImage: 'Cambiar',
+    analyzeButton: 'Analizar residuo',
+    analyzingButton: 'Analizando...',
+    demoNoticeTitle: 'Modo demostración activo',
+    demoNoticeBody:
+      'Sin API key configurada. Selecciona un escenario de ejemplo o configura OPENROUTER_API_KEY en backend/.env.',
+    demoScenarioLabel: 'Escenario demo:',
+  },
+  history: {
+    title: 'Historial',
+    subtitle: 'Residuos analizados en tu sesión.',
+    allCategories: 'Todas',
+    emptyTitle: 'Sin clasificaciones aún',
+    emptyBody: 'Analiza tu primera foto para ver aquí el registro completo.',
+  },
+  dashboard: {
+    title: 'Dashboard de métricas',
+    subtitle: 'Indicadores calculados directamente desde PostgreSQL.',
+    scopeGlobal: 'Global',
+    scopePersonal: 'Mi sesión',
+    includeDemoLabel: 'Incluir demo',
+  },
+  guide: {
+    title: 'Guía de separación',
+    subtitle: 'Reglas clave por material y errores frecuentes a evitar.',
+  },
+};
+
+export type TranslationDictionary = typeof es;
